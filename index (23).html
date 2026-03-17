@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fresh Fold – Laundry & Cleaning Service | Nairobi & Kiambu</title>
+<meta name="description" content="Professional laundry and cleaning services in Nairobi and Kiambu. Affordable prices, pickup & delivery. Sofa cleaning, duvet washing, clothes, suits and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1a3a2a;
+    --green:  #2d6a4f;
+    --sage:   #52b788;
+    --mint:   #d8f3dc;
+    --warm:   #faf7f2;
+    --cream:  #f2ede4;
+    --white:  #ffffff;
+    --text:   #1c2b1e;
+    --muted:  #6b7c6e;
+    --shadow: 0 6px 36px rgba(26,58,42,0.10);
+    --r: 14px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6%; height: 72px;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(26,58,42,0.08);
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 24px rgba(26,58,42,0.10); }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo img { height: 44px; width: 44px; border-radius: 10px; object-fit: cover; }
+  .nltext strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--forest); line-height: 1.1; }
+  .nltext span { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--sage); font-weight: 600; }
+  .nav-links { display: flex; gap: 34px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--forest); }
+  .nav-cta { background: var(--forest); color: var(--white); border: none; border-radius: 9px; padding: 11px 24px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; transition: background .2s; font-family: inherit; }
+  .nav-cta:hover { background: var(--green); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--forest); border-radius: 2px; }
+  .mobile-menu { display: none; position: fixed; top: 72px; left: 0; right: 0; z-index: 999; background: var(--white); padding: 20px 6%; flex-direction: column; gap: 4px; border-bottom: 2px solid var(--mint); box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { color: var(--text); text-decoration: none; font-size: 16px; font-weight: 500; padding: 12px 0; border-bottom: 1px solid var(--mint); }
+
+  /* HERO */
+  #home { min-height: 100vh; display: flex; align-items: center; background: var(--forest); position: relative; overflow: hidden; padding-top: 72px; }
+  .h-glow1 { position: absolute; left: -150px; top: -100px; width: 550px; height: 550px; border-radius: 50%; background: radial-gradient(circle, rgba(82,183,136,.15) 0%, transparent 70%); pointer-events: none; }
+  .h-glow2 { position: absolute; right: -100px; bottom: -120px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(201,168,76,.08) 0%, transparent 70%); pointer-events: none; }
+  .hero-inner { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 80px 6%; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(82,183,136,.15); border: 1px solid rgba(82,183,136,.28); border-radius: 50px; padding: 7px 16px; margin-bottom: 22px; color: var(--sage); font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+  .hero-title { font-family: 'Cormorant Garamond', serif; color: var(--white); font-size: clamp(38px, 5vw, 64px); line-height: 1.08; margin-bottom: 20px; font-weight: 700; }
+  .hero-title em { color: var(--sage); font-style: normal; }
+  .hero-desc { color: rgba(255,255,255,.6); font-size: 16px; line-height: 1.75; margin-bottom: 36px; }
+  .hbtns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-g { display: inline-flex; align-items: center; gap: 9px; background: var(--sage); color: var(--white); text-decoration: none; border-radius: 10px; padding: 14px 28px; font-size: 15px; font-weight: 700; transition: background .2s, transform .2s; box-shadow: 0 6px 20px rgba(82,183,136,.3); }
+  .btn-g:hover { background: #40a074; transform: translateY(-2px); }
+  .btn-ghost { display: inline-flex; align-items: center; gap: 9px; border: 2px solid rgba(255,255,255,.22); color: rgba(255,255,255,.85); text-decoration: none; border-radius: 10px; padding: 12px 28px; font-size: 15px; font-weight: 600; transition: all .2s; }
+  .btn-ghost:hover { border-color: var(--sage); color: var(--sage); }
+  .hphones { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+  .hphone { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 50px; padding: 9px 18px; color: rgba(255,255,255,.8); font-size: 13px; font-weight: 600; text-decoration: none; transition: background .2s; }
+  .hphone:hover { background: rgba(82,183,136,.2); }
+
+  /* HERO IMAGE GRID */
+  .hero-visual { position: relative; }
+  .hig { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 230px 210px; gap: 12px; }
+  .hi { border-radius: 16px; overflow: hidden; }
+  .hi img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hi.tall { grid-row: span 2; }
+
+  /* TRUST BAR */
+  .trust-bar { background: var(--sage); padding: 0 6%; }
+  .trust-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-around; flex-wrap: wrap; }
+  .ti { padding: 26px 0; text-align: center; color: var(--white); }
+  .ti strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 700; }
+  .ti span { font-size: 12px; opacity: .85; font-weight: 500; }
+
+  /* SECTIONS */
+  section { padding: 96px 6%; }
+  .sec { max-width: 1200px; margin: 0 auto; }
+  .stag { display: inline-block; color: var(--sage); font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 12px; }
+  .stitle { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 4vw, 46px); line-height: 1.12; color: var(--forest); }
+  .stitle em { color: var(--sage); font-style: normal; }
+  .ssub { color: var(--muted); font-size: 15px; line-height: 1.75; margin-top: 14px; max-width: 560px; }
+
+  /* ABOUT */
+  #about { background: var(--warm); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+  .amos { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 270px 200px; gap: 12px; }
+  .am { border-radius: 14px; overflow: hidden; }
+  .am img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .am.tall { grid-row: span 2; }
+  .am.wide { grid-column: span 2; }
+  .afeats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 30px; }
+  .af { background: var(--white); border-radius: 12px; padding: 18px 20px; border-top: 3px solid var(--sage); }
+  .af strong { display: block; font-size: 14px; font-weight: 700; color: var(--forest); margin-bottom: 4px; }
+  .af span { font-size: 13px; color: var(--muted); }
+
+  /* SERVICES */
+  #services { background: var(--white); }
+  .srv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; margin-top: 52px; }
+  .sc { border-radius: 18px; overflow: hidden; border: 1px solid #e5ece6; background: var(--white); transition: transform .3s, box-shadow .3s; }
+  .sc:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+  .sc-head { background: linear-gradient(135deg, var(--forest), var(--green)); padding: 24px 22px 18px; display: flex; align-items: flex-start; gap: 12px; }
+  .sc-ico { font-size: 26px; flex-shrink: 0; }
+  .sc-head h3 { color: var(--white); font-size: 17px; font-weight: 700; line-height: 1.3; }
+  .sc-body { padding: 20px 22px 24px; }
+  .sc-price { font-family: 'Cormorant Garamond', serif; color: var(--green); font-size: 24px; font-weight: 700; margin-bottom: 12px; }
+  .sc-price sub { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; color: var(--muted); font-weight: 400; }
+  .sc-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .sc-list li { font-size: 13px; color: var(--muted); display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+  .sc-list li::before { content: '✓'; color: var(--sage); font-weight: 800; flex-shrink: 0; }
+  .sc-btn { display: block; width: 100%; margin-top: 18px; background: transparent; color: var(--forest); border: 2px solid var(--forest); border-radius: 9px; padding: 11px; text-align: center; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; transition: all .2s; text-decoration: none; }
+  .sc-btn:hover { background: var(--forest); color: var(--white); }
+  .sc-img { width: 100%; height: 180px; overflow: hidden; position: relative; }
+  .sc-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+  .sc:hover .sc-img img { transform: scale(1.05); }
+
+  /* PRICING */
+  #pricing { background: var(--cream); }
+  .ptab { width: 100%; border-collapse: collapse; margin-top: 44px; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+  .ptab thead tr { background: var(--forest); }
+  .ptab th { padding: 18px 26px; text-align: left; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,.8); }
+  .ptab tbody tr { background: var(--white); border-bottom: 1px solid #ecf0ec; transition: background .15s; }
+  .ptab tbody tr:nth-child(even) { background: var(--warm); }
+  .ptab tbody tr:hover { background: var(--mint); }
+  .ptab td { padding: 15px 26px; font-size: 14px; }
+  .ptab td:last-child { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 700; color: var(--green); }
+  .pop { display: inline-block; background: rgba(82,183,136,.15); color: var(--green); font-size: 10px; padding: 3px 9px; border-radius: 50px; font-weight: 700; margin-left: 8px; vertical-align: middle; }
+
+  /* GALLERY */
+  #gallery { background: var(--white); }
+  .gal { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 280px 220px; gap: 14px; margin-top: 48px; }
+  .gi { border-radius: 16px; overflow: hidden; position: relative; cursor: pointer; background: var(--cream); }
+  .gi img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+  .gi:hover img { transform: scale(1.05); }
+  .gi.tall { grid-row: span 2; }
+  .gi-ov { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,58,42,.6) 0%, transparent 55%); opacity: 0; transition: opacity .3s; display: flex; align-items: flex-end; padding: 18px; }
+  .gi:hover .gi-ov { opacity: 1; }
+  .gi-ov span { color: var(--white); font-size: 13px; font-weight: 600; }
+
+  /* BOOKING */
+  #booking { background: var(--forest); position: relative; overflow: hidden; }
+  .bkglow { position: absolute; top: -200px; right: -200px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(82,183,136,.10) 0%, transparent 65%); pointer-events: none; }
+  .bk-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 64px; align-items: start; position: relative; z-index: 2; }
+  .bk-info .stitle { color: var(--white); }
+  .bk-info .ssub { color: rgba(255,255,255,.55); max-width: none; }
+  .bk-perks { margin-top: 36px; display: flex; flex-direction: column; gap: 20px; }
+  .bpk { display: flex; align-items: flex-start; gap: 14px; }
+  .bpk-ic { width: 44px; height: 44px; background: rgba(82,183,136,.15); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .bpk strong { display: block; color: var(--white); font-size: 14px; margin-bottom: 3px; }
+  .bpk span { color: rgba(255,255,255,.48); font-size: 13px; line-height: 1.5; }
+  .bk-form { background: var(--white); border-radius: 22px; padding: 40px; box-shadow: 0 28px 64px rgba(0,0,0,.22); }
+  .bk-form h3 { font-family: 'Cormorant Garamond', serif; color: var(--forest); font-size: 24px; margin-bottom: 5px; }
+  .bk-form > p { color: var(--muted); font-size: 13px; margin-bottom: 26px; }
+  .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .fg { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .fg label { font-size: 11px; font-weight: 700; color: var(--forest); text-transform: uppercase; letter-spacing: 1px; }
+  .fg input, .fg select, .fg textarea { border: 1.5px solid #dde8de; border-radius: 10px; padding: 12px 14px; font-size: 14px; font-family: inherit; color: var(--text); background: var(--white); outline: none; transition: border-color .2s, box-shadow .2s; }
+  .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--sage); box-shadow: 0 0 0 3px rgba(82,183,136,.12); }
+  .fg textarea { resize: vertical; min-height: 88px; }
+  .locrow { display: flex; gap: 8px; }
+  .locrow input { flex: 1; }
+  .loc-btn { background: var(--warm); border: 1.5px solid #dde8de; border-radius: 10px; padding: 0 14px; cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--green); white-space: nowrap; transition: all .2s; font-family: inherit; }
+  .loc-btn:hover { background: var(--mint); border-color: var(--sage); }
+  .wa-sub { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; background: #25D366; color: var(--white); border: none; border-radius: 12px; padding: 16px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 6px; font-family: inherit; transition: background .2s, transform .2s; box-shadow: 0 6px 22px rgba(37,211,102,.25); }
+  .wa-sub:hover { background: #1ebe5a; transform: translateY(-1px); }
+
+  /* CONTACT */
+  #contact { background: var(--warm); }
+  .ct-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 48px; }
+  .ct-card { background: var(--white); border-radius: 18px; padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,.05); }
+  .ct-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--forest); margin-bottom: 22px; }
+  .ctr { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+  .ct-ic { width: 40px; height: 40px; background: var(--mint); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+  .ct-tx strong { display: block; font-size: 11px; font-weight: 700; color: var(--forest); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 3px; }
+  .ct-tx span, .ct-tx a { font-size: 14px; color: var(--muted); text-decoration: none; }
+  .ct-tx a:hover { color: var(--green); }
+  .wa-cta { display: flex; align-items: center; justify-content: center; gap: 11px; background: #25D366; color: var(--white); text-decoration: none; border-radius: 12px; padding: 15px; font-size: 15px; font-weight: 700; margin-top: 22px; transition: background .2s, transform .2s; box-shadow: 0 6px 20px rgba(37,211,102,.22); }
+  .wa-cta:hover { background: #1ebe5a; transform: translateY(-1px); }
+  .mapwrap { border-radius: 14px; overflow: hidden; height: 300px; margin-top: 18px; border: 1px solid #dde8de; }
+  .mapwrap iframe { width: 100%; height: 100%; border: none; display: block; }
+
+  /* FOOTER */
+  footer { background: var(--forest); color: rgba(255,255,255,.58); padding: 64px 6% 30px; }
+  .ft-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 52px; max-width: 1200px; margin: 0 auto; }
+  .ft-brand p { font-size: 14px; line-height: 1.7; margin-top: 14px; max-width: 290px; }
+  .ft-col h5 { color: var(--white); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 18px; }
+  .ft-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .ft-col ul li a { color: rgba(255,255,255,.52); text-decoration: none; font-size: 14px; transition: color .2s; }
+  .ft-col ul li a:hover { color: var(--sage); }
+  .ft-bot { border-top: 1px solid rgba(255,255,255,.08); margin-top: 52px; padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 13px; max-width: 1200px; margin-left: auto; margin-right: auto; }
+  .soc { display: flex; gap: 10px; margin-top: 18px; }
+  .soc a { width: 38px; height: 38px; background: rgba(255,255,255,.08); border-radius: 9px; display: flex; align-items: center; justify-content: center; transition: background .2s; text-decoration: none; }
+  .soc a:hover { background: var(--sage); }
+
+  /* WA FLOAT */
+  .wa-float { position: fixed; bottom: 28px; right: 28px; z-index: 999; width: 60px; height: 60px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 28px rgba(37,211,102,.45); text-decoration: none; transition: transform .2s; }
+  .wa-float:hover { transform: scale(1.1); }
+  .wa-float svg { width: 30px; height: 30px; fill: white; }
+  .wa-tip { position: absolute; right: 70px; background: var(--forest); color: var(--white); font-size: 12px; font-weight: 600; padding: 7px 14px; border-radius: 8px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .wa-float:hover .wa-tip { opacity: 1; }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 104px; left: 50%; transform: translateX(-50%) translateY(16px); background: var(--forest); color: var(--white); padding: 13px 24px; border-radius: 50px; font-size: 14px; z-index: 3000; opacity: 0; transition: all .3s; pointer-events: none; white-space: nowrap; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 960px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    .amos { display: none; }
+    .bk-grid { grid-template-columns: 1fr; }
+    .ct-grid { grid-template-columns: 1fr; }
+    .ft-grid { grid-template-columns: 1fr 1fr; }
+    .gal { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gi.tall { grid-row: span 1; }
+    .frow { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    section { padding: 64px 5%; }
+    .ft-grid { grid-template-columns: 1fr; }
+    .gal { grid-template-columns: 1fr; }
+    .bk-form { padding: 28px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#home" class="nav-logo">
+    <img src="https://i.postimg.cc/CMQMJ25g/Chat-GPT-Image-Mar-17-2026-07-43-11-PM.jpg" alt="Fresh Fold Logo" onerror="this.style.display='none'">
+    <div class="nltext">
+      <strong>Fresh Fold</strong>
+      <span>Laundry & Cleaning</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">Book Now</a>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#pricing" onclick="toggleMenu()">Pricing</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#booking" onclick="toggleMenu()">Book Now</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="h-glow1"></div>
+  <div class="h-glow2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">📍 Kimbo, Matangi Stage · Nairobi &amp; Kiambu</div>
+      <h1 class="hero-title">Nairobi's Most <em>Trusted</em> Laundry &amp; Cleaning Service</h1>
+      <p class="hero-desc">Professional laundry, sofa cleaning, duvet washing and more — delivered fresh to your door. Serving all of Nairobi and Kiambu at prices that make sense.</p>
+      <div class="hbtns">
+        <a href="#booking" class="btn-g">📅 Book a Service</a>
+        <a href="#services" class="btn-ghost">See Our Services</a>
+      </div>
+      <div class="hphones">
+        <a href="tel:+254758328636" class="hphone">📞 0758 328636</a>
+        <a href="tel:+254794385898" class="hphone">📞 0794 385898</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hig">
+        <div class="hi tall">
+          <img src="https://i.postimg.cc/d0MWJJ07/Whats_App_Image_2026_03_17_at_4_09_47_PM.jpg" alt="Fresh Fold laundry" loading="eager">
+        </div>
+        <div class="hi">
+          <img src="https://i.postimg.cc/8C8yTTC7/Whats_App_Image_2026_03_17_at_4_09_47_PM_(1).jpg" alt="Cleaning service" loading="eager">
+        </div>
+        <div class="hi">
+          <img src="https://i.postimg.cc/9f3xccfr/Whats_App_Image_2026_03_17_at_4_10_27_PM.jpg" alt="Professional cleaning" loading="eager">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="ti"><strong>500+</strong><span>Happy Customers</span></div>
+    <div class="ti"><strong>5+</strong><span>Years Experience</span></div>
+    <div class="ti"><strong>24–48hr</strong><span>Turnaround</span></div>
+    <div class="ti"><strong>2 Counties</strong><span>Nairobi &amp; Kiambu</span></div>
+    <div class="ti"><strong>KSh 70</strong><span>Per kg clothes</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec">
+    <div class="about-grid">
+      <div class="amos">
+        <div class="am tall">
+          <img src="https://i.postimg.cc/hGFCKKGh/Whats_App_Image_2026_03_17_at_4_10_29_PM.jpg" alt="Laundry work">
+        </div>
+        <div class="am">
+          <img src="https://i.postimg.cc/9f3xccfr/Whats_App_Image_2026_03_17_at_4_10_27_PM.jpg" alt="Cleaning">
+        </div>
+        <div class="am">
+          <img src="https://i.postimg.cc/8C8yTTC7/Whats_App_Image_2026_03_17_at_4_09_47_PM_(1).jpg" alt="Fresh fold">
+        </div>
+      </div>
+      <div>
+        <div class="stag">Who We Are</div>
+        <h2 class="stitle">Your Neighbourhood <em>Cleaning Partner</em></h2>
+        <p class="ssub">Fresh Fold Laundry and Cleaning Service is proudly based at Kimbo, Matangi Stage. We are a team of dedicated professionals who treat every item with care — or better than you would yourself.</p>
+        <p class="ssub" style="margin-top:12px;">We serve homes, families and businesses across all of Nairobi and Kiambu at honest, affordable prices. Whether it's a single shirt or an entire sofa set — we've got you.</p>
+        <div class="afeats">
+          <div class="af"><strong>🚚 Pickup &amp; Delivery</strong><span>We collect and return to your home</span></div>
+          <div class="af"><strong>⚡ Fast Turnaround</strong><span>Most orders done in 24–48 hours</span></div>
+          <div class="af"><strong>💧 Safe Detergents</strong><span>Eco-friendly, family-safe products</span></div>
+          <div class="af"><strong>💰 Honest Pricing</strong><span>Clear rates, zero hidden charges</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="sec">
+    <div class="stag">What We Do</div>
+    <h2 class="stitle">Everything Your Home <em>Needs</em></h2>
+    <p class="ssub">From everyday clothes to the heaviest duvets — done professionally and affordably.</p>
+    <div class="srv-grid">
+
+      <div class="sc">
+        <div class="sc-img">
+          <img src="https://i.postimg.cc/NGdvBCrN/washing-clothes.jpg" alt="Clothes washing service" loading="lazy">
+        </div>
+        <div class="sc-head"><span class="sc-ico"></span><h3>Clothes / Nguo Washing</h3></div>
+        <div class="sc-body">
+          <div class="sc-price">KSh 70 <sub>/ kg</sub></div>
+          <ul class="sc-list">
+            <li>Sorted by colour &amp; fabric</li>
+            <li>Machine &amp; hand wash available</li>
+            <li>Fresh-scented, neatly folded</li>
+            <li>Uniforms, casuals, work clothes</li>
+          </ul>
+          <button class="sc-btn" onclick="openBookingFor('Clothes / Nguo Washing – KSh 70/kg')">Book This Service</button>
+        </div>
+      </div>
+
+      <div class="sc">
+        <div class="sc-img">
+          <img src="https://i.postimg.cc/g0FfNffm/sofa-cleaning.jpg" alt="Sofa cleaning service" loading="lazy">
+        </div>
+        <div class="sc-head"><span class="sc-ico"></span><h3>Sofa Cleaning</h3></div>
+        <div class="sc-body">
+          <div class="sc-price">KSh 500 <sub>/ seater</sub></div>
+          <ul class="sc-list">
+            <li>Deep steam &amp; foam extraction</li>
+            <li>Stain treatment &amp; deodorising</li>
+            <li>Fabric &amp; leather sofas</li>
+            <li>Done at your premises</li>
+          </ul>
+          <button class="sc-btn" onclick="openBookingFor('Sofa Cleaning – KSh 500/seater')">Book This Service</button>
+        </div>
+      </div>
+
+      <div class="sc">
+        <div class="sc-img">
+          <img src="https://i.postimg.cc/prT7mxFv/duvet-washing.avif" alt="Duvet washing service" loading="lazy">
+        </div>
+        <div class="sc-head"><span class="sc-ico"></span><h3>Duvet Washing</h3></div>
+        <div class="sc-body">
+          <div class="sc-price">From KSh 350</div>
+          <ul class="sc-list">
+            <li>3×6ft — KSh 350</li>
+            <li>4×6ft — KSh 400</li>
+            <li>5×6ft — KSh 450</li>
+            <li>6×6ft — KSh 500</li>
+          </ul>
+          <button class="sc-btn" onclick="openBookingFor('Duvet Washing')">Book This Service</button>
+        </div>
+      </div>
+
+      <div class="sc">
+        <div class="sc-img">
+          <img src="https://i.postimg.cc/pdH6DKFB/suit-washing.jpg" alt="Suit dry cleaning service" loading="lazy">
+        </div>
+        <div class="sc-head"><span class="sc-ico"></span><h3>Suit Dry Cleaning</h3></div>
+        <div class="sc-body">
+          <div class="sc-price">KSh 500 <sub>/ suit</sub></div>
+          <ul class="sc-list">
+            <li>Full suits &amp; 2-piece suits</li>
+            <li>Professional pressing &amp; finish</li>
+            <li>Stain pre-treatment included</li>
+            <li>Wrapped &amp; ready to wear</li>
+          </ul>
+          <button class="sc-btn" onclick="openBookingFor('Suit / Suti Dry Cleaning – KSh 500')">Book This Service</button>
+        </div>
+      </div>
+
+      <div class="sc">
+        <div class="sc-img">
+          <img src="https://i.postimg.cc/bJ6VcMFs/curtain-post.jpg" alt="Curtain and bedding cleaning" loading="lazy">
+        </div>
+        <div class="sc-head"><span class="sc-ico"></span><h3>Curtains &amp; Bedding</h3></div>
+        <div class="sc-body">
+          <div class="sc-price">Call for Quote</div>
+          <ul class="sc-list">
+            <li>Curtains &amp; heavy drapes</li>
+            <li>Bed sheets &amp; pillowcases</li>
+            <li>Blankets, throws &amp; covers</li>
+            <li>Large items no problem</li>
+          </ul>
+          <button class="sc-btn" onclick="openBookingFor('Curtain & Bedding Cleaning')">Book This Service</button>
+        </div>
+      </div>
+
+      <div class="sc">
+        <div class="sc-img">
+          <img src="https://i.postimg.cc/jdngmM6h/cleaning-services-company-in-Nairobi-kenya.jpg" alt="All other cleaning services" loading="lazy">
+        </div>
+        <div class="sc-head"><span class="sc-ico"></span><h3>All Other Services</h3></div>
+        <div class="sc-body">
+          <div class="sc-price">We Do It All</div>
+          <ul class="sc-list">
+            <li>Carpet &amp; mat deep cleaning</li>
+            <li>Mattress cleaning &amp; sanitising</li>
+            <li>Sports &amp; gym wear</li>
+            <li>Custom requests welcome</li>
+          </ul>
+          <button class="sc-btn" onclick="openBookingFor('Other / Custom Service (specify in notes)')">Book This Service</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="sec">
+    <div class="stag">Transparent Pricing</div>
+    <h2 class="stitle">Clear Rates, <em>No Surprises</em></h2>
+    <p class="ssub">What you see is what you pay — no hidden charges, ever.</p>
+    <table class="ptab">
+      <thead><tr><th>Item / Service</th><th>Size / Type</th><th>Price (KSh)</th></tr></thead>
+      <tbody>
+        <tr><td>Sofa Cleaning <span class="pop">Popular</span></td><td>Per seater</td><td>500</td></tr>
+        <tr><td>Clothes / Nguo Washing</td><td>Per kilogram</td><td>70</td></tr>
+        <tr><td>Duvet Washing</td><td>3ft × 6ft</td><td>350</td></tr>
+        <tr><td>Duvet Washing</td><td>4ft × 6ft</td><td>400</td></tr>
+        <tr><td>Duvet Washing</td><td>5ft × 6ft</td><td>450</td></tr>
+        <tr><td>Duvet Washing</td><td>6ft × 6ft</td><td>500</td></tr>
+        <tr><td>Suit / Suti Dry Cleaning</td><td>Per suit</td><td>500</td></tr>
+        <tr><td>Curtains, Carpets &amp; Other</td><td>Varies by size</td><td>Call Us</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:18px;color:var(--muted);font-size:13px;line-height:1.6;">💡 Prices may vary for extra-large or heavily soiled items. We always confirm the final cost before starting. <a href="tel:+254758328636" style="color:var(--green);font-weight:600;">Call us</a> for a free quote.</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="sec">
+    <div class="stag">Our Work</div>
+    <h2 class="stitle">Fresh Results, <em>Every Time</em></h2>
+    <p class="ssub">A glimpse of the professional standard we hold ourselves to on every job.</p>
+    <div class="gal">
+      <div class="gi tall">
+        <img src="https://i.postimg.cc/d0MWJJ07/Whats_App_Image_2026_03_17_at_4_09_47_PM.jpg" alt="Laundry service">
+        <div class="gi-ov"><span>Professional Laundry</span></div>
+      </div>
+      <div class="gi">
+        <img src="https://i.postimg.cc/8C8yTTC7/Whats_App_Image_2026_03_17_at_4_09_47_PM_(1).jpg" alt="Cleaning">
+        <div class="gi-ov"><span>Deep Cleaning</span></div>
+      </div>
+      <div class="gi">
+        <img src="https://i.postimg.cc/9f3xccfr/Whats_App_Image_2026_03_17_at_4_10_27_PM.jpg" alt="Quality finish">
+        <div class="gi-ov"><span>Quality Finish</span></div>
+      </div>
+      <div class="gi">
+        <img src="https://i.postimg.cc/hGFCKKGh/Whats_App_Image_2026_03_17_at_4_10_29_PM.jpg" alt="Sofa cleaning">
+        <div class="gi-ov"><span>Sofa &amp; Upholstery</span></div>
+      </div>
+      <div class="gi">
+        <img src="https://i.postimg.cc/d0MWJJ07/Whats_App_Image_2026_03_17_at_4_09_47_PM.jpg" alt="Neatly done">
+        <div class="gi-ov"><span>Neatly Folded</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="bkglow"></div>
+  <div class="sec">
+    <div class="bk-grid">
+      <div class="bk-info">
+        <div class="stag" style="color:var(--sage);">Make a Booking</div>
+        <h2 class="stitle">Ready for <em style="color:var(--sage);">Fresh &amp; Clean?</em></h2>
+        <p class="ssub">Fill in the form — your booking goes straight to our WhatsApp. We confirm within minutes.</p>
+        <div class="bk-perks">
+          <div class="bpk"><div class="bpk-ic">📦</div><div><strong>Free Pickup &amp; Delivery</strong><span>We collect from and return to your home</span></div></div>
+          <div class="bpk"><div class="bpk-ic">⚡</div><div><strong>Instant WhatsApp Confirmation</strong><span>We confirm within minutes of your booking</span></div></div>
+          <div class="bpk"><div class="bpk-ic">📍</div><div><strong>We Come to You</strong><span>Serving all of Nairobi and Kiambu</span></div></div>
+          <div class="bpk"><div class="bpk-ic">💬</div><div><strong>Custom Requests Welcome</strong><span>Have a special item? Use the notes field</span></div></div>
+        </div>
+      </div>
+      <div class="bk-form">
+        <h3>Book Your Service</h3>
+        <p>Sent directly to our WhatsApp — fast &amp; easy!</p>
+        <div class="frow">
+          <div class="fg"><label>Your Name *</label><input type="text" id="bName" placeholder="e.g. John Kamau"></div>
+          <div class="fg"><label>Phone Number *</label><input type="tel" id="bPhone" placeholder="07XX XXX XXX"></div>
+        </div>
+        <div class="fg">
+          <label>Service Required *</label>
+          <select id="bService">
+            <option value="">— Choose a service —</option>
+            <option>Clothes / Nguo Washing – KSh 70/kg</option>
+            <option>Sofa Cleaning – KSh 500/seater</option>
+            <option>Duvet Washing 3×6ft – KSh 350</option>
+            <option>Duvet Washing 4×6ft – KSh 400</option>
+            <option>Duvet Washing 5×6ft – KSh 450</option>
+            <option>Duvet Washing 6×6ft – KSh 500</option>
+            <option>Suit / Suti Dry Cleaning – KSh 500</option>
+            <option>Curtain Cleaning</option>
+            <option>Carpet / Mat Cleaning</option>
+            <option>Mattress Cleaning</option>
+            <option>Bedsheets &amp; Pillowcases</option>
+            <option>Other / Custom Service (specify in notes)</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Your Location / Address *</label>
+          <div class="locrow">
+            <input type="text" id="bLocation" placeholder="e.g. Roysambu, near Total petrol station">
+            <button class="loc-btn" onclick="getLocation()" type="button">📍 Use My Location</button>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="fg"><label>Preferred Date</label><input type="date" id="bDate"></div>
+          <div class="fg">
+            <label>Preferred Time</label>
+            <select id="bTime">
+              <option value="">— Select time —</option>
+              <option>8:00 AM – 10:00 AM</option>
+              <option>10:00 AM – 12:00 PM</option>
+              <option>12:00 PM – 2:00 PM</option>
+              <option>2:00 PM – 4:00 PM</option>
+              <option>4:00 PM – 6:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg">
+          <label>Additional Notes / Custom Request</label>
+          <textarea id="bNotes" placeholder="Number of sofas, weight estimate, stains, item not in the list — tell us here…"></textarea>
+        </div>
+        <button class="wa-sub" onclick="sendBooking()">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:22px;height:22px;fill:white;flex-shrink:0;">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.555 4.118 1.527 5.845L0 24l6.344-1.507A11.955 11.955 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.925 0-3.734-.5-5.308-1.373l-.379-.222-3.768.895.954-3.683-.245-.388A9.945 9.945 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+          </svg>
+          Send Booking via WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec">
+    <div class="stag">Find Us</div>
+    <h2 class="stitle">Get in <em>Touch</em></h2>
+    <div class="ct-grid">
+      <div class="ct-card">
+        <h4>Contact Information</h4>
+        <div class="ctr"><div class="ct-ic">📍</div><div class="ct-tx"><strong>Location</strong><span>Kimbo, Matangi Stage, Kiambu / Nairobi Outskirts</span></div></div>
+        <div class="ctr"><div class="ct-ic">📞</div><div class="ct-tx"><strong>Call / Text</strong><span><a href="tel:+254758328636">0758 328636</a> &nbsp;·&nbsp; <a href="tel:+254794385898">0794 385898</a></span></div></div>
+        <div class="ctr"><div class="ct-ic">💬</div><div class="ct-tx"><strong>WhatsApp</strong><span><a href="https://wa.me/254758328636" target="_blank">+254 758 328636</a></span></div></div>
+        <div class="ctr"><div class="ct-ic">🕒</div><div class="ct-tx"><strong>Working Hours</strong><span>Mon – Sat: 7:00 AM – 7:00 PM &nbsp;·&nbsp; Sun: 8:00 AM – 4:00 PM</span></div></div>
+        <div class="ctr"><div class="ct-ic">🚚</div><div class="ct-tx"><strong>Service Area</strong><span>All of Nairobi and Kiambu County</span></div></div>
+        <a href="https://wa.me/254758328636?text=Hi%20Fresh%20Fold!%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" class="wa-cta">
+          <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:white;flex-shrink:0;" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.555 4.118 1.527 5.845L0 24l6.344-1.507A11.955 11.955 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.925 0-3.734-.5-5.308-1.373l-.379-.222-3.768.895.954-3.683-.245-.388A9.945 9.945 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Chat with Us on WhatsApp
+        </a>
+      </div>
+      <div>
+        <div class="ct-card">
+          <h4>📍 Serving Your Neighbourhood</h4>
+          <p style="color:var(--muted);font-size:14px;line-height:1.75;margin-bottom:12px;">Based at <strong style="color:var(--forest);">Kimbo, Matangi Stage</strong> — we serve all of Nairobi and Kiambu. Ruiru, Thika Road, Kasarani, Githurai, Roysambu, Juja, Kahawa and everywhere in between.</p>
+          <div class="mapwrap">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15959.2!2d37.0349!3d-1.0765!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f3e62ff7d03d9%3A0x2e5d2d2a70e4e61c!2sKimbo%2C%20Kiambu!5e0!3m2!1sen!2ske!4v1710000000000!5m2!1sen!2ske" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Fresh Fold location"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <a href="#home" class="nav-logo" style="display:inline-flex;">
+        <img src="https://i.postimg.cc/CMQMJ25g/Chat-GPT-Image-Mar-17-2026-07-43-11-PM.jpg" alt="Fresh Fold" style="height:44px;width:44px;border-radius:10px;object-fit:cover;">
+        <div class="nltext"><strong>Fresh Fold</strong><span>Laundry & Cleaning</span></div>
+      </a>
+      <p>Your trusted laundry and cleaning partner serving all of Nairobi and Kiambu. Quality you can see, prices you can afford.</p>
+      <div class="soc">
+        <a href="https://wa.me/254758328636" target="_blank" title="WhatsApp">
+          <svg viewBox="0 0 24 24" style="width:17px;height:17px;fill:rgba(255,255,255,.8);" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.555 4.118 1.527 5.845L0 24l6.344-1.507A11.955 11.955 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.925 0-3.734-.5-5.308-1.373l-.379-.222-3.768.895.954-3.683-.245-.388A9.945 9.945 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        </a>
+        <a href="tel:+254758328636" title="Call" style="font-size:15px;color:rgba(255,255,255,.7);">📞</a>
+        <a href="tel:+254794385898" title="Call" style="font-size:15px;color:rgba(255,255,255,.7);">📱</a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#booking">Book Now</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#services">Clothes Washing</a></li>
+        <li><a href="#services">Sofa Cleaning</a></li>
+        <li><a href="#services">Duvet Washing</a></li>
+        <li><a href="#services">Suit Dry Cleaning</a></li>
+        <li><a href="#services">Curtains &amp; Carpets</a></li>
+        <li><a href="#services">All Laundry Services</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <span>© 2026 Fresh Fold Laundry &amp; Cleaning Service · Kimbo, Matangi Stage</span>
+    <span>📞 <a href="tel:+254758328636" style="color:var(--sage);text-decoration:none;">0758 328636</a> &nbsp;·&nbsp; <a href="tel:+254794385898" style="color:var(--sage);text-decoration:none;">0794 385898</a></span>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/254758328636?text=Hi%20Fresh%20Fold!%20I%20would%20like%20to%20book%20a%20service." class="wa-float" target="_blank" aria-label="WhatsApp us">
+  <div class="wa-tip">Chat with us!</div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.555 4.118 1.527 5.845L0 24l6.344-1.507A11.955 11.955 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.925 0-3.734-.5-5.308-1.373l-.379-.222-3.768.895.954-3.683-.245-.388A9.945 9.945 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+</a>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 40);
+  });
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function openBookingFor(service) {
+    const sel = document.getElementById('bService');
+    for (let i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === service || sel.options[i].text.includes(service.split('–')[0].trim())) {
+        sel.selectedIndex = i; break;
+      }
+    }
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => document.getElementById('bName').focus(), 700);
+  }
+  function getLocation() {
+    if (!navigator.geolocation) { showToast('Geolocation not supported on this device.'); return; }
+    showToast('📍 Getting your location…');
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        const { latitude: lat, longitude: lon } = pos.coords;
+        try {
+          const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`);
+          const d = await res.json();
+          document.getElementById('bLocation').value = d.display_name || `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+          showToast('✅ Location detected!');
+        } catch {
+          document.getElementById('bLocation').value = `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+          showToast('✅ Coordinates captured!');
+        }
+      },
+      () => showToast('⚠️ Could not get location. Please type it in.')
+    );
+  }
+  function sendBooking() {
+    const name = document.getElementById('bName').value.trim();
+    const phone = document.getElementById('bPhone').value.trim();
+    const service = document.getElementById('bService').value;
+    const loc = document.getElementById('bLocation').value.trim();
+    const date = document.getElementById('bDate').value;
+    const time = document.getElementById('bTime').value;
+    const notes = document.getElementById('bNotes').value.trim();
+    if (!name || !phone) { showToast('⚠️ Please enter your name and phone number.'); return; }
+    if (!service) { showToast('⚠️ Please select a service.'); return; }
+    if (!loc) { showToast('⚠️ Please enter your location.'); return; }
+    const msg = [
+      '🧺 *NEW BOOKING — Fresh Fold*',
+      '─────────────────────',
+      `👤 *Name:* ${name}`,
+      `📞 *Phone:* ${phone}`,
+      `🧹 *Service:* ${service}`,
+      `📍 *Location:* ${loc}`,
+      date ? `📅 *Date:* ${date}` : '',
+      time ? `🕒 *Time:* ${time}` : '',
+      notes ? `📝 *Notes:* ${notes}` : '',
+      '─────────────────────',
+      'Sent via Fresh Fold website'
+    ].filter(Boolean).join('\n');
+    window.open(`https://wa.me/254758328636?text=${encodeURIComponent(msg)}`, '_blank');
+    showToast('✅ WhatsApp opening — booking being sent!');
+  }
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+  document.getElementById('bDate').min = new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
